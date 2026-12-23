@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /sharedData/{document} {
+      // La app usa autenticación anónima: no pide correo ni contraseña.
+      // Cualquier visitante puede leer y modificar los datos compartidos.
+      allow read, write: if request.auth != null;
+    }
+  }
+}
